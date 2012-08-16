@@ -25,7 +25,7 @@ private:
 public:
 	Redirect()
 	{
-		is64BitOs = (GetProcAddress(GetModuleHandle(L"kernel32"), "IsWow64Process") != 0);
+		is64BitOs = (GetProcAddress(GetModuleHandle(L"kernel32"), "Wow64DisableWow64FsRedirection") != 0);
 
 		if(is64BitOs)
 			Wow64DisableWow64FsRedirection(&oldValue);
